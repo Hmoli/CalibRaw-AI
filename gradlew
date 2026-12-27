@@ -117,6 +117,12 @@ esac
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 
+# CalibRaw AI: LiteRT-LM is built for Java 21, so prefer the JDK 21 that GitHub
+# runners preinstall (the workflow itself still installs Java 17).
+if [ -n "${JAVA_HOME_21_X64:-}" ] && [ -x "${JAVA_HOME_21_X64}/bin/java" ] ; then
+    export JAVA_HOME="${JAVA_HOME_21_X64}"
+fi
+
 # Determine the Java command to use to start the JVM.
 if [ -n "$JAVA_HOME" ] ; then
     if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
